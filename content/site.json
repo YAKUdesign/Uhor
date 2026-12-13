@@ -1,0 +1,107 @@
+{
+  "name": "Vinařství Úhor",
+  "site_url": "https://yakudesign.github.io/uhor/",
+  "seo": {
+    "title": "Vinařství Úhor: víno z Velkopavlovicka s e-shopem",
+    "description": "Rodinné vinařství Úhor na Velkopavlovicku. Osm vín z vlastních vinic, e-shop s doručením po Česku a degustace ve sklepě o víkendech."
+  },
+  "hero": {
+    "title": "Pole, které si odpočinulo, dává lepší víno.",
+    "lead": "Rodinné vinařství na Velkopavlovicku. Osm vín z devíti hektarů vlastních vinic, od 199 Kč za láhev.",
+    "image": "assets/img/vinice.jpg",
+    "image_alt": "Řady vinic v podvečerním světle pod zalesněným kopcem",
+    "facts": [
+      { "value": "9 ha", "label": "vinic" },
+      { "value": "2009", "label": "první ročník" },
+      { "value": "8", "label": "vín" }
+    ]
+  },
+  "lineup": {
+    "title": "Osm vín, jedna etiketa",
+    "text": "Tmavé sklo, kapsle ve vínové a etiketa ve spodní třetině láhve. Brázdy ze znaku se na každé kreslí barvou vína: okrem bílá, růží rosé, vínovou červená. Rezerva se tiskne obráceně, na vínový papír.",
+    "image": "assets/img/rada.jpg",
+    "image_alt": "Osm láhví vinařství Úhor vedle sebe na tmavém podkladu",
+    "hotspots": true
+  },
+  "shop": {
+    "title": "Vína ze sklepa, ročníky 2022 až 2024",
+    "free_from": 6,
+    "ship_courier": 129,
+    "ship_box": 89,
+    "notes": ["Doprava zdarma od šesti láhví", "Balíme v úterý a ve čtvrtek", "Věk ověřujeme při předání"]
+  },
+  "wines": [
+    { "id": "ryzlink", "name": "Ryzlink rýnský", "sub": "pozdní sběr, suché", "year": "2024", "price": 249, "kind": "white", "color": "okr", "photo": "assets/img/lahev-ryzlink.jpg", "label": "assets/img/etiketa-ryzlink.jpg", "available": true },
+    { "id": "veltlin", "name": "Veltlínské zelené", "sub": "kabinetní víno, suché", "year": "2024", "price": 229, "kind": "white", "color": "okr", "photo": "assets/img/lahev-veltlin.jpg", "label": "assets/img/etiketa-veltlin.jpg", "available": true },
+    { "id": "palava", "name": "Pálava", "sub": "pozdní sběr, polosladké", "year": "2024", "price": 269, "kind": "white", "color": "okr", "photo": "assets/img/lahev-palava.jpg", "label": "assets/img/etiketa-palava.jpg", "available": true },
+    { "id": "rose", "name": "Rosé", "sub": "Zweigeltrebe, polosuché", "year": "2024", "price": 199, "kind": "white", "color": "ruze", "photo": "assets/img/lahev-rose.jpg", "label": "assets/img/etiketa-rose.jpg", "available": true },
+    { "id": "frankovka", "name": "Frankovka", "sub": "jakostní víno, suché", "year": "2023", "price": 289, "kind": "red", "color": "vinova", "photo": "assets/img/lahev-frankovka.jpg", "label": "assets/img/etiketa-frankovka.jpg", "available": true },
+    { "id": "portugal", "name": "Modrý Portugal", "sub": "zemské víno, suché", "year": "2023", "price": 209, "kind": "red", "color": "vinova", "photo": "assets/img/lahev-portugal.jpg", "label": "assets/img/etiketa-portugal.jpg", "available": true },
+    { "id": "vavrinec", "name": "Svatovavřinecké", "sub": "výběr z hroznů, suché", "year": "2022", "price": 349, "kind": "red", "color": "vinova", "photo": "assets/img/lahev-vavrinec.jpg", "label": "assets/img/etiketa-vavrinec.jpg", "available": true },
+    { "id": "rezerva", "name": "Rezerva", "sub": "cuvée z ležícího pole", "year": "2022", "price": 489, "kind": "red", "color": "rezerva", "photo": "assets/img/lahev-rezerva.jpg", "label": "assets/img/etiketa-rezerva.jpg", "available": true }
+  ],
+  "label_section": {
+    "title": "Jedna kostra pro všechna vína",
+    "text": "Nahoře značka, uprostřed brázdy ze znaku v barvě vína, pod nimi název a dole linka s údaji.",
+    "notes": [
+      { "value": "75", "strong": "× 100 mm na výšku.", "text": "Papír s jemnou strukturou v odstínu Pergamen, bez laku." },
+      { "value": "3", "strong": "barvy brázd.", "text": "Okr pro bílá, Růže pro rosé, vínová pro červená. Rezerva zlatou fólií na vínovém papíře." },
+      { "value": "7 pt", "strong": "nejmenší písmo", "text": "na zadní etiketě s alergeny, šarží a výrobcem." }
+    ]
+  },
+  "statement": {
+    "text": "Úhor je pole, které rok *odpočívá*. Vinice po dědovi obděláváme od roku 2009 a každý pátý rok necháme jednu z nich ladem, oseté jetelem. Ostatní řady pak mají z čeho brát."
+  },
+  "feature": {
+    "wine_id": "rose",
+    "label": "Víno sezóny",
+    "title": "Rosé na letní stůl",
+    "subtitle": "Zweigeltrebe, polosuché, 2024",
+    "text": "Lisujeme ho hned po sběru, aby z modrých hroznů vzalo jen barvu cibulové slupky. Voní jahodou a rybízem, chlaďte na 10 °C.",
+    "image": "assets/img/stul-rose.jpg",
+    "image_alt": "Láhev Úhor Rosé na dřevěném stole před cihlovou zdí"
+  },
+  "year": {
+    "title": "Rok na vinici, ve čtyřech měsících",
+    "panels": [
+      { "month": "Leden", "title": "Řez", "text": "Každému keři necháme jen jeden tažeň. Méně očí znamená méně hroznů a víc chuti v každém z nich.", "image": "assets/img/ch-zima.jpg", "image_alt": "Ruka v pracovní rukavici s nůžkami nad zimní vinicí" },
+      { "month": "Červen", "title": "Zelené práce", "text": "Vylamujeme výhony a odlisťujeme, aby na hrozny šlo slunce a vzduch. Postřiky jen měďnaté a sirné.", "image": "assets/img/ch-leto.jpg", "image_alt": "Slunce prosvítá řadou vinné révy v létě" },
+      { "month": "Září", "title": "Sběr", "text": "Sbíráme ručně do malých beden, bílé ráno za chladu, modré odpoledne. Lis stojí sto metrů od vinice.", "image": "assets/img/ch-podzim.jpg", "image_alt": "Ruka drží modrý hrozen nad zelenou vinicí" },
+      { "month": "Listopad", "title": "Sklep", "text": "Bílá kvasí v nerezu, červená ve dřevě. První láhve plníme na jaře, Rezervu až po dvou letech v sudu.", "image": "assets/img/ch-sklep.jpg", "image_alt": "Dubové sudy naskládané v tmavém sklepě" }
+    ]
+  },
+  "visit": {
+    "title": "Ochutnávky každou sobotu ve sklepě",
+    "street": "",
+    "area": "Velkopavlovicko, jižní Morava",
+    "map_query": "Velké Pavlovice",
+    "image": "assets/img/sklep-brand.jpg",
+    "image_alt": "Klenutý sklep s řadami dubových sudů a kamennou podlahou",
+    "rows": [
+      { "label": "Pátek", "value": "15 až 20" },
+      { "label": "Sobota", "value": "10 až 20" },
+      { "label": "Neděle", "value": "10 až 16" },
+      { "label": "Degustace šesti vín", "value": "350 Kč" },
+      { "label": "Skupiny nad osm lidí", "value": "po domluvě" }
+    ]
+  },
+  "orders": {
+    "email": "sklep@vinarstvi-uhor.example",
+    "formspree_id": "",
+    "done_text": "Potvrzení přijde e-mailem a balík vyrazí nejbližší úterý nebo čtvrtek."
+  },
+  "footer": {
+    "title": "Víno až k vašim dveřím",
+    "text": "Objednávky balíme v úterý a ve čtvrtek, doručení do dvou dnů.",
+    "note": "Prodej alkoholu jen osobám starším 18 let. Vinařství Úhor je fiktivní značka, ukázkový web studia YAKU design."
+  },
+  "operator": {
+    "name": "YAKU design (ukázkový provozovatel)",
+    "id_number": "",
+    "address": "Česká republika",
+    "email": "sklep@vinarstvi-uhor.example"
+  },
+  "analytics": {
+    "goatcounter_code": ""
+  }
+}

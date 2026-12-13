@@ -1,0 +1,168 @@
+# Administrace webu přes Pages CMS (https://app.pagescms.org). Každé uložení vytvoří commit a web se sám znovu sestaví.
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: site
+    label: Obsah webu
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Název vinařství
+        type: string
+        required: true
+      - name: site_url
+        label: Adresa webu (končí lomítkem)
+        type: string
+      - name: seo
+        label: Vyhledávače a sdílení
+        type: object
+        fields:
+          - { name: title, label: Titulek stránky, type: string }
+          - { name: description, label: Popis do Googlu (do 160 znaků), type: text }
+      - name: wines
+        label: Vína v e-shopu
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Název vína, type: string, required: true }
+          - { name: sub, label: "Přívlastek a cukernatost (např. pozdní sběr, suché)", type: string }
+          - { name: year, label: Ročník, type: string }
+          - { name: price, label: Cena v Kč za láhev, type: number }
+          - name: kind
+            label: Filtr
+            type: select
+            options: { values: [{ value: white, label: Bílá a rosé }, { value: red, label: Červená }] }
+          - name: color
+            label: Barva brázd na etiketě
+            type: select
+            options: { values: [{ value: okr, label: Okr (bílá) }, { value: ruze, label: Růže (rosé) }, { value: vinova, label: Vínová (červená) }, { value: rezerva, label: Rezerva (vínový papír) }] }
+          - { name: photo, label: "Fotka láhve (na výšku, 1 : 2)", type: image }
+          - { name: label, label: "Etiketa (3 : 4, nepovinné)", type: image }
+          - { name: available, label: Zobrazit v e-shopu, type: boolean, default: true }
+          - { name: id, label: "Krátký kód (bez diakritiky, nepovinné)", type: string }
+      - name: shop
+        label: E-shop a doprava
+        type: object
+        fields:
+          - { name: title, label: Nadpis e-shopu, type: string }
+          - { name: free_from, label: Doprava zdarma od počtu láhví, type: number }
+          - { name: ship_courier, label: Cena kurýra (Kč), type: number }
+          - { name: ship_box, label: Cena výdejního boxu (Kč), type: number }
+          - { name: notes, label: Poznámky pod e-shopem, type: string, list: true }
+      - name: orders
+        label: Objednávky
+        type: object
+        fields:
+          - { name: email, label: "E-mail pro objednávky (když není Formspree)", type: string }
+          - { name: formspree_id, label: "Formspree ID formuláře (např. xyzabcd)", type: string }
+          - { name: done_text, label: Text po odeslání objednávky, type: text }
+      - name: hero
+        label: Úvod
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - { name: lead, label: Text pod nadpisem, type: text }
+          - { name: image, label: Fotka, type: image }
+          - { name: image_alt, label: Popis fotky pro nevidomé, type: string }
+          - name: facts
+            label: Čísla pod textem
+            type: object
+            list: true
+            fields:
+              - { name: value, label: Hodnota, type: string }
+              - { name: label, label: Popisek, type: string }
+      - name: lineup
+        label: Řada láhví
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Fotka řady láhví, type: image }
+          - { name: image_alt, label: Popis fotky, type: string }
+          - { name: hotspots, label: "Klikací láhve (jen když fotka ukazuje prvních 8 vín v pořadí)", type: boolean }
+      - name: label_section
+        label: Etiketa
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - { name: text, label: Text, type: text }
+          - name: notes
+            label: Údaje
+            type: object
+            list: true
+            fields:
+              - { name: value, label: Číslo, type: string }
+              - { name: strong, label: Tučně, type: string }
+              - { name: text, label: Text, type: string }
+      - name: statement
+        label: Věta o vinařství
+        type: object
+        fields:
+          - { name: text, label: "Text (*hvězdičkami* zvýrazníte okrem)", type: text }
+      - name: feature
+        label: Víno sezóny
+        type: object
+        fields:
+          - { name: wine_id, label: "Kód vína z e-shopu (např. rose)", type: string }
+          - { name: label, label: Malý nadpis, type: string }
+          - { name: title, label: Nadpis, type: string }
+          - { name: subtitle, label: Podnadpis, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: image, label: Fotka, type: image }
+          - { name: image_alt, label: Popis fotky, type: string }
+      - name: year
+        label: Rok na vinici
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - name: panels
+            label: Měsíce
+            type: object
+            list: true
+            fields:
+              - { name: month, label: Měsíc, type: string }
+              - { name: title, label: Nadpis, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Fotka, type: image }
+              - { name: image_alt, label: Popis fotky, type: string }
+      - name: visit
+        label: Sklep a degustace
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - { name: street, label: "Ulice (bez čísla domu, nepovinné)", type: string }
+          - { name: area, label: Oblast, type: string }
+          - { name: map_query, label: Co hledat na mapě, type: string }
+          - { name: image, label: Fotka, type: image }
+          - { name: image_alt, label: Popis fotky, type: string }
+          - name: rows
+            label: Otevírací doba a ceny
+            type: object
+            list: true
+            fields:
+              - { name: label, label: "Den nebo položka (např. Sobota)", type: string }
+              - { name: value, label: "Hodnota (např. 10 až 20)", type: string }
+      - name: footer
+        label: Patička
+        type: object
+        fields:
+          - { name: title, label: Nadpis, type: string }
+          - { name: text, label: Text, type: string }
+          - { name: note, label: Drobný text, type: text }
+      - name: operator
+        label: Provozovatel (pro zásady ochrany údajů)
+        type: object
+        fields:
+          - { name: name, label: Název nebo jméno, type: string }
+          - { name: id_number, label: IČO, type: string }
+          - { name: address, label: Sídlo, type: string }
+          - { name: email, label: Kontaktní e-mail, type: string }
+      - name: analytics
+        label: Statistiky
+        type: object
+        fields:
+          - { name: goatcounter_code, label: "GoatCounter kód (např. uhor)", type: string }

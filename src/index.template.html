@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="cs" data-type="place" data-radius="sharp" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{seo.title}}</title>
+<link rel="canonical" href="{{site_url}}">
+<meta name="description" content="{{seo.description}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{seo.title}}">
+<meta property="og:description" content="{{seo.description}}">
+<meta property="og:url" content="{{site_url}}">
+<meta property="og:image" content="{{site_url}}assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<meta name="theme-color" content="#F5EEE1">
+<script type="application/ld+json">{{{jsonld}}}</script>
+{{{analytics}}}
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+/* Písmo podle brand manuálu: Cormorant Garamond (nadpisy, názvy vín) a Outfit (text, tlačítka, údaje) */
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 500; font-style: italic; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Outfit"; font-weight: 300; font-display: swap; src: url(assets/fonts/outfit-latin-ext-300-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-weight: 300; font-display: swap; src: url(assets/fonts/outfit-latin-300-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url(assets/fonts/outfit-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url(assets/fonts/outfit-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+@font-face { font-family: "Outfit"; font-weight: 500; font-display: swap; src: url(assets/fonts/outfit-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Outfit"; font-weight: 500; font-display: swap; src: url(assets/fonts/outfit-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF; }
+
+/* Barvy z brand manuálu, poměr zhruba 70 % Pergamen a Písek, 20 % Sklep, 10 % vínová; Okr a Růže jen jako dekor */
+:root {
+  --uhor-vinova: #741A2C; --uhor-rezerva: #5E1323; --uhor-pergamen: #F5EEE1; --uhor-pisek: #E6D9C3;
+  --uhor-sklep: #2B1A1D; --uhor-okr: #C9974A; --uhor-ruze: #C47C6C;
+  --p-bg: #F5EEE1; --p-surface: #E6D9C3; --p-ink: #2B1A1D; --p-muted: #6B5A57;
+  --p-accent: #741A2C; --p-accent-ink: #F5EEE1; --p-action: #741A2C; --p-action-ink: #F5EEE1;
+  --p-inv-bg: #2B1A1D; --p-inv-surface: #3a272a; --p-inv-ink: #F5EEE1; --p-inv-muted: #BFAF98;
+  --p-inv-accent: #F5EEE1; --p-inv-accent-ink: #2B1A1D; --p-inv-action: #F5EEE1; --p-inv-action-ink: #741A2C;
+  --font-display: "Cormorant Garamond", Georgia, serif; --font-text: "Outfit", system-ui, sans-serif;
+  --display-weight: 600; --display-tracking: -0.01em;
+}
+html { scroll-padding-top: 84px; }
+body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18px/1.6 var(--font-text); overflow-x: clip; }
+.h1 { font: 600 clamp(44px, 5.6vw, 84px)/1.02 var(--font-display); letter-spacing: -.01em; }
+.h2 { font: 600 clamp(34px, 3.2vw, 48px)/1.1 var(--font-display); letter-spacing: -.005em; color: var(--uhor-vinova); }
+.it { font-family: var(--font-display); font-style: italic; font-weight: 500; }
+.over { font: 500 13px/1.3 var(--font-text); letter-spacing: .16em; text-transform: uppercase; }
+.lead { font: 300 19px/1.6 var(--font-text); max-width: 46ch; }
+.b { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border: 1.5px solid var(--uhor-vinova); font: 500 15px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .25s, color .25s, transform .15s; }
+.b:active { transform: scale(.97); }
+.b--fill { background: var(--uhor-vinova); color: var(--uhor-pergamen); } .b--fill:hover { background: var(--uhor-rezerva); border-color: var(--uhor-rezerva); }
+.b--line { background: transparent; color: var(--uhor-vinova); } .b--line:hover { background: var(--uhor-vinova); color: var(--uhor-pergamen); }
+.b--light { background: var(--uhor-pergamen); color: var(--uhor-vinova); border-color: var(--uhor-pergamen); } .b--light:hover { background: var(--uhor-pisek); border-color: var(--uhor-pisek); }
+.b--ghost { background: transparent; color: var(--uhor-pergamen); border-color: color-mix(in oklab, var(--uhor-pergamen) 70%, transparent); } .b--ghost:hover { background: var(--uhor-pergamen); color: var(--uhor-vinova); }
+.lnk { color: var(--uhor-vinova); text-decoration: none; font-weight: 500; background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .3s; }
+.lnk:hover { background-size: 0 1px; background-position: 100% 100%; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+  .uh-nav { position: sticky; top: 0; z-index: 100; background: color-mix(in oklab, var(--uhor-pergamen) 95%, transparent); backdrop-filter: none; border-bottom: 1px solid color-mix(in oklab, var(--uhor-vinova) 14%, transparent); transition: transform .35s; }
+  .uh-nav__bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 80px; gap: 16px; }
+  .uh-nav__links { display: flex; gap: 32px; }
+  .uh-nav__links a { color: var(--uhor-sklep); text-decoration: none; font: 400 15px/1 var(--font-text); letter-spacing: .06em; padding: 14px 0; background: linear-gradient(var(--uhor-vinova), var(--uhor-vinova)) 0 calc(100% - 8px)/0 1.5px no-repeat; transition: background-size .3s; }
+  .uh-nav__links a:hover { background-size: 100% 1.5px; }
+  .uh-logo { display: block; width: 150px; }
+  .uh-logo img { display: block; width: 100%; height: auto; }
+  .uh-nav__act { justify-self: end; }
+  .cart-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--uhor-pergamen); color: var(--uhor-vinova); font: 500 12px/1 var(--font-text); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  @media (max-width: 820px) { .uh-nav__links { display: none; } .uh-nav__bar { grid-template-columns: auto 1fr; min-height: 68px; } .uh-logo { width: 140px; } .uh-nav__act .b { padding: 0 16px; } }
+</style>
+<header class="uh-nav">
+  <div class="wrap uh-nav__bar">
+    <a class="skip-link" href="#top">Přeskočit na obsah</a>
+    <nav class="uh-nav__links" aria-label="Hlavní">
+      <a href="#vina">E-shop</a><a href="#etiketa">Etiketa</a><a href="#rok">Rok na vinici</a><a href="#sklep">Sklep</a>
+    </nav>
+    <a class="uh-logo" href="#top" aria-label="Vinařství Úhor, úvod"><img src="assets/brand/web-logo-vinova.png" alt="Úhor" width="700" height="196"></a>
+    <div class="uh-nav__act"><button class="b b--fill" type="button" data-cart-open aria-haspopup="dialog">Košík <span class="cart-count" data-cart-count>0</span></button></div>
+  </div>
+</header>
+
+<main id="top"><div class="uh-flow">
+
+<!-- HERO: jako úvod brand manuálu -->
+<style>
+  .uh-hero { position: relative; min-height: calc(100svh - 80px); display: flex; align-items: flex-end; color: var(--uhor-pergamen); overflow: hidden; background: var(--uhor-sklep); }
+  .uh-hero__bg { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 62%; }
+  .uh-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,26,29,.5) 0%, rgba(43,26,29,.12) 40%, rgba(43,26,29,.78) 100%); }
+  .uh-hero__in { position: relative; z-index: 1; padding: 64px 0 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: end; }
+  .uh-hero__logo { position: absolute; z-index: 1; top: 56px; left: 0; right: 0; }
+  .uh-hero__logo img { width: min(380px, 60vw); }
+  .uh-hero .h1 { color: var(--uhor-pergamen); max-width: 15ch; }
+  .uh-hero .lead { color: color-mix(in oklab, var(--uhor-pergamen) 92%, transparent); }
+  .uh-hero__side { display: grid; gap: 24px; }
+  .uh-hero__facts { display: flex; gap: 28px; border-top: 1px solid rgba(245,238,225,.3); padding-top: 18px; }
+  .uh-hero__facts b { display: block; font: 600 34px/1 var(--font-display); }
+  .uh-hero__facts span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 860px) { .uh-hero__in { grid-template-columns: 1fr; gap: 24px; padding-bottom: 40px; } .uh-hero__logo { top: 32px; } }
+</style>
+<section class="uh-hero" aria-labelledby="hero-h">
+  <img class="uh-hero__bg" src="{{hero.image}}" alt="{{hero.image_alt}}" fetchpriority="high" data-hero-img>
+  <div class="wrap uh-hero__in">
+    <h1 id="hero-h" class="h1" data-split>{{hero.title}}</h1>
+    <div class="uh-hero__side" data-hero-in>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="btn-row"><a class="b b--light" href="#vina">Nakoupit víno</a><a class="b b--ghost" href="#sklep">Degustace</a></div>
+      <div class="uh-hero__facts">{{{facts_html}}}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ŘADA: všech osm láhví -->
+<style>
+  .uh-row { background: var(--uhor-sklep); color: var(--uhor-pergamen); padding: 112px 0 96px; overflow: hidden; }
+  .uh-row__head { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; align-items: end; margin-bottom: 48px; }
+  .uh-row .h2 { color: var(--uhor-pergamen); }
+  .uh-row__head p { color: #EADFCB; }
+  .uh-row__pic { position: relative; }
+  .uh-row__pic img { display: block; width: 100%; height: auto; }
+  .uh-row__hot { position: absolute; top: 8%; bottom: 8%; width: 8.5%; transform: translateX(-50%); border: 0; background: none; cursor: pointer; }
+  .uh-row__hot span { position: absolute; left: 50%; bottom: -6px; transform: translate(-50%, 100%); white-space: nowrap; font: 500 12px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--uhor-pergamen); opacity: 0; transition: opacity .25s; }
+  .uh-row__hot:hover span, .uh-row__hot:focus-visible span { opacity: 1; }
+  .uh-row__hot::after { content: ""; position: absolute; inset: 0; border-radius: 40px; box-shadow: 0 0 0 1px rgba(201,151,74,0); transition: box-shadow .3s; }
+  .uh-row__hot:hover::after { box-shadow: 0 0 0 1px rgba(201,151,74,.7); }
+  @media (max-width: 860px) { .uh-row__head { grid-template-columns: 1fr; } .uh-row__scroll { overflow-x: auto; margin-inline: -20px; scrollbar-width: none; } .uh-row__pic { width: 230%; } .uh-row__hot span { display: none; } }
+</style>
+<section class="uh-row" id="rada" aria-labelledby="rada-h">
+  <div class="wrap">
+    <div class="uh-row__head">
+      <h2 id="rada-h" class="h2" data-split>{{lineup.title}}</h2>
+      <p data-reveal>{{lineup.text}}</p>
+    </div>
+    <div class="uh-row__scroll"><div class="uh-row__pic" data-row>
+      <img src="{{lineup.image}}" alt="{{lineup.image_alt}}" width="2400" height="1200">
+    </div></div>
+  </div>
+</section>
+
+<!-- E-SHOP -->
+<style>
+  .uh-shop { padding: 112px 0; }
+  .uh-shop__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
+  .uh-filter { display: flex; gap: 0; border: 1.5px solid var(--uhor-vinova); }
+  .uh-filter button { min-height: 44px; padding: 0 20px; border: 0; background: transparent; color: var(--uhor-vinova); font: 500 13px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .uh-filter button + button { border-left: 1.5px solid var(--uhor-vinova); }
+  .uh-filter button[aria-pressed="true"] { background: var(--uhor-vinova); color: var(--uhor-pergamen); }
+  .uh-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .wine { display: grid; gap: 8px; align-content: start; }
+  .wine[hidden] { display: none; }
+  .wine__media { position: relative; display: block; aspect-ratio: 1 / 2; overflow: hidden; background: var(--uhor-sklep); border: 0; padding: 0; cursor: pointer; }
+  .wine__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1); }
+  .wine__media:hover img { transform: scale(1.05); }
+  .wine__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--acc); display: inline-block; margin-right: 8px; vertical-align: .08em; }
+  .wine__meta { font: 500 12px/1 var(--font-text); letter-spacing: .14em; text-transform: uppercase; color: var(--p-muted); margin-top: 10px; }
+  .wine h3 { font: 600 28px/1.05 var(--font-display); color: var(--uhor-vinova); }
+  .wine__sub { font: italic 500 19px/1.3 var(--font-display); color: var(--uhor-sklep); }
+  .wine__buy { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--uhor-vinova) 25%, transparent); }
+  .wine__price { font: 400 19px/1 var(--font-text); font-variant-numeric: tabular-nums; }
+  .wine__buy .b { min-height: 44px; padding: 0 16px; font-size: 13px; }
+  .uh-shop__note { margin-top: 48px; display: flex; gap: 32px; flex-wrap: wrap; font-size: 15px; }
+  .uh-shop__note span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--uhor-okr); margin-right: 10px; vertical-align: .15em; }
+  @media (max-width: 1000px) { .uh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; } }
+  @media (max-width: 520px) { .wine h3 { font-size: 23px; } .wine__sub { font-size: 16px; } .wine__buy { flex-direction: column; align-items: stretch; } }
+</style>
+<section class="uh-shop" id="vina" aria-labelledby="vina-h">
+  <div class="wrap">
+    <div class="uh-shop__head">
+      <div><p class="over" style="color: var(--uhor-vinova); margin-bottom: 12px">E-shop</p><h2 id="vina-h" class="h2" data-split>{{shop.title}}</h2></div>
+      <div class="uh-filter" role="group" aria-label="Filtr vín">
+        <button type="button" aria-pressed="true" data-filter="all">Všechna</button>
+        <button type="button" aria-pressed="false" data-filter="white">Bílá a rosé</button>
+        <button type="button" aria-pressed="false" data-filter="red">Červená</button>
+      </div>
+    </div>
+    <div class="uh-grid" data-grid></div>
+    <div class="uh-shop__note">{{{shop_notes_html}}}</div>
+  </div>
+</section>
+
+<!-- ETIKETA -->
+<style>
+  .uh-label { background: var(--uhor-pisek); padding: 112px 0; overflow: hidden; }
+  .uh-label__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  .uh-label__stage { perspective: 1400px; display: grid; place-items: center; }
+  .uh-label__card { width: min(420px, 100%); aspect-ratio: 3 / 4; box-shadow: 0 30px 60px rgba(43,26,29,.22); transform-style: preserve-3d; }
+  .uh-label__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .uh-label__notes { display: grid; gap: 0; margin-top: 32px; }
+  .uh-label__notes div { display: grid; grid-template-columns: 56px 1fr; gap: 16px; padding: 18px 0; border-top: 1px solid #C9B795; }
+  .uh-label__notes b { font: 600 30px/1 var(--font-display); color: var(--uhor-vinova); }
+  .uh-label__notes strong { font-weight: 500; }
+  .uh-swatches { display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+  .uh-swatches button { min-height: 40px; padding: 0 14px; border: 1px solid #C9B795; background: var(--uhor-pergamen); font: 500 12px/1 var(--font-text); letter-spacing: .1em; text-transform: uppercase; color: var(--uhor-sklep); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .uh-swatches button i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+  .uh-swatches button[aria-pressed="true"] { border-color: var(--uhor-vinova); box-shadow: inset 0 0 0 1px var(--uhor-vinova); }
+  @media (max-width: 860px) { .uh-label__grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>
+<section class="uh-label" id="etiketa" aria-labelledby="etiketa-h">
+  <div class="wrap uh-label__grid">
+    <div class="uh-label__stage"><div class="uh-label__card" data-card><img src="{{{label_first_src}}}" alt="{{{label_first_alt}}}" data-card-img width="600" height="800"></div></div>
+    <div>
+      <p class="over" style="color: var(--uhor-vinova); margin-bottom: 12px">Etiketa</p>
+      <h2 id="etiketa-h" class="h2" data-split>{{label_section.title}}</h2>
+      <p class="lead" style="margin-top: 16px" data-reveal>{{label_section.text}}</p>
+      <div class="uh-label__notes" data-notes>{{{label_notes_html}}}</div>
+      <div class="uh-swatches" role="group" aria-label="Ukázat etiketu" data-swatches></div>
+    </div>
+  </div>
+</section>
+
+<!-- VÝROK -->
+<style>
+  .uh-state { background: var(--uhor-vinova); color: var(--uhor-pergamen); padding: 136px 0; }
+  .uh-state__mark { width: 64px; margin-bottom: 32px; }
+  .uh-state__text { font: 500 clamp(32px, 4vw, 60px)/1.15 var(--font-display); max-width: 23ch; }
+  .uh-state__text em { font-style: italic; color: var(--uhor-okr); }
+</style>
+<section class="uh-state" id="klid" aria-label="Proč Úhor">
+  <div class="wrap">
+    <img class="uh-state__mark" src="assets/brand/znak-pergamen.png" alt="" aria-hidden="true" data-spin>
+    <p class="uh-state__text" data-words>{{{statement_html}}}</p>
+  </div>
+</section>
+
+<!-- NA STOLE -->
+<style>
+  .uh-table { padding: 112px 0; }
+  .uh-table__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
+  .uh-table__pic { overflow: hidden; aspect-ratio: 4 / 5; }
+  .uh-table__pic img { width: 100%; height: 120%; object-fit: cover; object-position: 60% 50%; }
+  .uh-table__price { display: flex; align-items: baseline; gap: 16px; margin: 28px 0 24px; }
+  .uh-table__price b { font: 600 44px/1 var(--font-display); color: var(--uhor-vinova); }
+  @media (max-width: 860px) { .uh-table__grid { grid-template-columns: 1fr; gap: 36px; } }
+</style>
+<section class="uh-table" id="rose" aria-labelledby="rose-h">
+  <div class="wrap uh-table__grid">
+    <div class="uh-table__pic" data-par-box><img src="{{feature.image}}" alt="{{feature.image_alt}}" loading="lazy" data-par></div>
+    <div>
+      <p class="over" style="color: {{{feature_color}}}; margin-bottom: 12px"><span class="wine__dot" style="--acc: {{{feature_color}}}"></span>{{feature.label}}</p>
+      <h2 id="rose-h" class="h2" data-split>{{feature.title}}</h2>
+      <p class="it" style="font-size: 24px; margin-top: 8px">{{feature.subtitle}}</p>
+      <p class="lead" style="margin-top: 18px" data-reveal>{{feature.text}}</p>
+      <div class="uh-table__price"><b>{{{feature_price}}}</b><span>za láhev 0,75 l</span></div>
+      <button class="b b--fill" type="button" data-add-id="{{{feature_id}}}">Přidat do košíku</button>
+    </div>
+  </div>
+</section>
+
+<!-- ROK -->
+<style>
+  .uh-year { background: var(--uhor-pergamen); overflow: hidden; }
+  .uh-year__pin { height: calc(100svh - 80px); display: flex; flex-direction: column; }
+  .uh-year__head { padding: 40px 0 22px; }
+  .uh-year__track { flex: 1; display: flex; width: max-content; min-height: 0; padding-bottom: 36px; gap: 24px; padding-left: max(24px, calc((100vw - 1200px) / 2)); padding-right: 10vw; }
+  .uh-panel { width: min(1040px, 82vw); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); background: var(--pc); color: var(--pt); overflow: hidden; }
+  .uh-panel__text { padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .uh-panel .uh-panel__month { font: italic 500 clamp(60px, 7vw, 108px)/.95 var(--font-display); }
+  .uh-panel h3 { font: 600 30px/1.1 var(--font-display); margin-bottom: 10px; }
+  .uh-panel p { font-size: 17px; line-height: 1.6; max-width: 34ch; }
+  .uh-panel__pic { overflow: hidden; position: relative; }
+  .uh-panel__pic img { position: absolute; inset: 0; width: 120%; height: 100%; object-fit: cover; left: -10%; }
+  @media (max-width: 860px) {
+    .uh-year__pin { height: auto; } .uh-year__track { flex-direction: column; width: auto; padding: 0 20px 72px; }
+    .uh-panel { width: 100%; grid-template-columns: 1fr; } .uh-panel__pic { aspect-ratio: 4 / 3; order: -1; } .uh-panel__pic img { width: 100%; left: 0; } .uh-panel__text { padding: 28px; }
+  }
+</style>
+<section class="uh-year" id="rok" aria-labelledby="rok-h">
+  <div class="uh-year__pin">
+    <div class="wrap uh-year__head"><h2 id="rok-h" class="h2">{{year.title}}</h2></div>
+    <div class="uh-year__track" data-track>
+{{{year_html}}}
+    </div>
+  </div>
+</section>
+
+<!-- SKLEP -->
+<style>
+  .uh-visit { background: var(--uhor-pisek); padding: 112px 0; }
+  .uh-visit__grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 72px; align-items: center; }
+  .uh-visit__pic { overflow: hidden; aspect-ratio: 4 / 5; }
+  .uh-visit__pic img { width: 100%; height: 100%; object-fit: cover; }
+  .uh-visit__addr { font: 600 30px/1.2 var(--font-display); color: var(--uhor-sklep); margin: 18px 0 8px; }
+  .uh-visit__rows { margin-top: 28px; }
+  .uh-visit__rows div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #C9B795; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .uh-visit__grid { grid-template-columns: 1fr; gap: 36px; } .uh-visit__pic { aspect-ratio: 4 / 3; } }
+</style>
+<section class="uh-visit" id="sklep" aria-labelledby="sklep-h">
+  <div class="wrap uh-visit__grid">
+    <div class="uh-visit__pic" data-clip><img src="{{visit.image}}" alt="{{visit.image_alt}}" loading="lazy" data-zoom></div>
+    <div>
+      <p class="over" style="color: var(--uhor-vinova)">Sklep a degustace</p>
+      <h2 id="sklep-h" class="h2" data-split>{{visit.title}}</h2>
+      <p class="uh-visit__addr">{{{address_html}}}</p>
+      <a class="lnk" href="{{{map_url}}}">{{{map_label}}}</a>
+      <div class="uh-visit__rows">{{{visit_rows_html}}}</div>
+    </div>
+  </div>
+</section>
+
+</div></main>
+
+<!-- PATIČKA -->
+<style>
+  .uh-foot { background: var(--uhor-sklep); color: var(--uhor-pergamen); padding: 104px 0 36px; overflow: hidden; }
+  .uh-foot__cta { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  .uh-foot .h2 { color: var(--uhor-pergamen); }
+  .uh-foot__cta p { margin-top: 10px; color: #EADFCB; }
+  .uh-foot__logo { margin: 72px 0 56px; overflow: hidden; }
+  .uh-foot__logo img { width: 100%; max-width: 1200px; display: block; }
+  .uh-foot__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; border-top: 1px solid rgba(245,238,225,.2); padding-top: 32px; font-size: 16px; line-height: 1.75; }
+  .uh-foot__cols h3 { font: 500 12px var(--font-text); letter-spacing: .16em; color: #BFAF98; margin-bottom: 8px; }
+  .uh-foot a:not(.b) { color: var(--uhor-pergamen); }
+  .uh-foot__legal { margin-top: 36px; font-size: 13px; color: #BFAF98; display: grid; gap: 6px; }
+  .uh-foot__legal summary { cursor: pointer; text-decoration: underline; }
+  @media (max-width: 760px) { .uh-foot__cols { grid-template-columns: 1fr; } }
+</style>
+<footer class="uh-foot" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="uh-foot__cta">
+      <div><h2 id="close-h" class="h2">{{footer.title}}</h2><p>{{footer.text}}</p></div>
+      <a class="b b--light" href="#vina">Nakoupit víno</a>
+    </div>
+    <div class="uh-foot__logo" data-foot-logo><img src="assets/brand/logo-pergamen.png" alt="Úhor" width="1853" height="520"></div>
+    <div class="uh-foot__cols">
+      <div><h3>SKLEP</h3>{{{address_html}}}<br><a href="{{{map_url}}}">{{{map_label}}}</a></div>
+      <div><h3>OTEVŘENO</h3>{{{hours_short_html}}}</div>
+      <div><h3>E-SHOP</h3><a href="#vina">Všechna vína</a><br><a href="#kosik" data-cart-open>Košík</a><br><a href="mailto:{{orders.email}}">Napsat do sklepa</a></div>
+    </div>
+    <div class="uh-foot__legal">
+      <span>&copy; {{{year_now}}} {{name}}. {{footer.note}}</span>
+      <a href="zasady-ochrany-osobnich-udaju.html">Zásady ochrany osobních údajů</a>
+      <details><summary>Fotografie: Unsplash</summary><p>{{{credits_html}}}</p><p hidden>Láhve: Subhajit Saha Photography, stůl: Markus Spiske, vinice a sklep: fotografie z brand manuálu Úhor, rok na vinici: Árpád Czapp, Valleluce, eliza cemme, Madeline Liu. Vše pod licencí Unsplash. Etikety a jejich vložení na láhve jsou vlastní návrh.</p></details>
+    </div>
+  </div>
+</footer>
+
+<!-- KOŠÍK -->
+<style>
+  .cart { position: fixed; inset: 0; z-index: 200; visibility: hidden; }
+  .cart__scrim { position: absolute; inset: 0; background: rgba(43,26,29,.6); opacity: 0; }
+  .cart__panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(480px, 100%); background: var(--uhor-pergamen); color: var(--uhor-sklep); display: flex; flex-direction: column; box-shadow: -24px 0 48px rgba(0,0,0,.18); }
+  .cart__top { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: var(--uhor-sklep); color: var(--uhor-pergamen); }
+  .cart__top img { width: 32px; }
+  .cart__top h2 { font: 600 30px/1 var(--font-display); color: var(--uhor-pergamen); display: flex; gap: 12px; align-items: center; }
+  .cart__close { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; }
+  .cart__bar { height: 4px; background: var(--uhor-pisek); } .cart__bar i { display: block; height: 100%; width: 0; background: var(--uhor-okr); }
+  .cart__body { flex: 1; overflow: auto; padding: 8px 24px 24px; }
+  .cart__empty { padding: 40px 0; color: var(--p-muted); }
+  .cart-line { display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #D8C9AF; }
+  .cart-line img { width: 48px; height: 96px; object-fit: cover; background: var(--uhor-sklep); }
+  .cart-line__name { font: 600 21px/1.1 var(--font-display); color: var(--uhor-vinova); }
+  .cart-line__meta { color: var(--p-muted); font-size: 14px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid #C9B795; margin-top: 6px; }
+  .qty button { width: 36px; height: 36px; border: 0; background: none; color: inherit; cursor: pointer; font-size: 18px; }
+  .qty output { min-width: 28px; text-align: center; font-variant-numeric: tabular-nums; }
+  .cart-line__sum { text-align: right; font-variant-numeric: tabular-nums; }
+  .cart-line__remove { display: block; margin-top: 6px; border: 0; background: none; color: var(--p-muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; min-height: 32px; }
+  .cart__sums { padding: 16px 24px; border-top: 1px solid #D8C9AF; display: grid; gap: 6px; font-variant-numeric: tabular-nums; font-size: 16px; }
+  .cart__sums div { display: flex; justify-content: space-between; }
+  .cart__sums .is-total { font: 600 26px/1.3 var(--font-display); padding-top: 6px; }
+  .cart__hint { color: var(--p-muted); font-size: 14px; }
+  .cart__foot { padding: 0 24px 24px; } .cart__foot .b { width: 100%; }
+  .checkout { grid-template-columns: minmax(0, 1fr); margin-top: 16px; }
+  .checkout fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .checkout legend { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+  .checkout .field input { background: #fff; }
+  .choice { display: flex !important; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 1px solid #C9B795; font-size: 16px; font-weight: 400; cursor: pointer; accent-color: var(--uhor-vinova); background: #fff; }
+  .choice:has(input:checked) { border-color: var(--uhor-vinova); box-shadow: inset 0 0 0 1px var(--uhor-vinova); }
+  .choice span { margin-left: auto; color: var(--p-muted); font-variant-numeric: tabular-nums; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; font-weight: 400; }
+  .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--uhor-vinova); }
+  .cart__done { padding: 40px 0; display: grid; gap: 14px; }
+  .cart__done h3 { font: 600 36px/1.1 var(--font-display); color: var(--uhor-vinova); }
+  .cart__back { border: 0; background: none; padding: 0; font: inherit; color: var(--uhor-sklep); text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .fly { position: fixed; z-index: 300; pointer-events: none; object-fit: cover; }
+  body.is-locked { overflow: hidden; }
+</style>
+<div class="cart" id="kosik" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
+  <div class="cart__scrim" data-cart-close></div>
+  <div class="cart__panel">
+    <div class="cart__top">
+      <h2 id="cart-h"><img src="assets/brand/znak-pergamen.png" alt="">Košík</h2>
+      <button class="cart__close" type="button" data-cart-close aria-label="Zavřít košík"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="cart__bar" aria-hidden="true"><i data-bar></i></div>
+    <div class="cart__body">
+      <div data-step="list">
+        <ul data-lines style="list-style:none;margin:0;padding:0"></ul>
+        <p class="cart__empty" data-empty-msg>Košík je prázdný. Vyberte si z osmi vín na stránce.</p>
+      </div>
+      <form class="form checkout" data-step="checkout" hidden novalidate data-fix="Zkontrolujte prosím zvýrazněná pole ({n}).">
+        <button class="cart__back" type="button" data-back>Zpět na košík</button>
+        <div class="field"><label for="c-name">Jméno a příjmení</label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required aria-describedby="c-name-err">
+          <p class="field__error" id="c-name-err" hidden>Napište jméno, na které balík pošleme.</p></div>
+        <div class="field"><label for="c-email">E-mail</label>
+          <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="c-email-err">
+          <p class="field__error" id="c-email-err" hidden>Napište e-mail se zavináčem, třeba jana@example.cz.</p></div>
+        <div class="field"><label for="c-street">Ulice a číslo</label>
+          <input id="c-street" name="street" type="text" autocomplete="street-address" required aria-describedby="c-street-err">
+          <p class="field__error" id="c-street-err" hidden>Napište ulici a číslo domu.</p></div>
+        <div class="field"><label for="c-city">Obec a PSČ</label>
+          <input id="c-city" name="city" type="text" autocomplete="address-level2" required aria-describedby="c-city-err">
+          <p class="field__error" id="c-city-err" hidden>Napište obec a PSČ.</p></div>
+        <fieldset>
+          <legend>Doprava</legend>
+          <label class="choice"><input type="radio" name="ship" value="kuryr" data-fee="{{shop.ship_courier}}" checked> Kurýr domů <span>{{shop.ship_courier}} Kč</span></label>
+          <label class="choice"><input type="radio" name="ship" value="box" data-fee="{{shop.ship_box}}"> Výdejní box <span>{{shop.ship_box}} Kč</span></label>
+          <label class="choice"><input type="radio" name="ship" value="sklep" data-fee="0"> Vyzvednu ve sklepě <span>zdarma</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Platba</legend>
+          <label class="choice"><input type="radio" name="pay" value="karta" checked> Kartou online</label>
+          <label class="choice"><input type="radio" name="pay" value="prevod"> Převodem předem</label>
+        </fieldset>
+        <div class="field"><label class="check" for="c-age"><input id="c-age" name="age" type="checkbox" required aria-describedby="c-age-err"> Je mi 18 let. Při předání balíku nám věk potvrdíte dokladem.</label>
+          <p class="field__error" id="c-age-err" hidden>Víno prodáváme jen plnoletým, potvrďte prosím věk.</p></div>
+        <p style="font-size: 14px; color: var(--p-muted)">Údaje použijeme jen k vyřízení objednávky, podrobnosti v <a class="lnk" href="zasady-ochrany-osobnich-udaju.html">zásadách ochrany osobních údajů</a>.</p>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+      <div class="cart__done" data-step="done" hidden tabindex="-1">
+        <img src="assets/brand/znak-vinova.png" alt="" style="width: 56px">
+        <h3>Děkujeme, objednávka je v systému</h3>
+        <p>Číslo objednávky <strong data-order-no></strong>. <span data-done-text>{{orders.done_text}}</span></p>
+        <button class="b b--line" type="button" data-cart-close>Zpět k vínům</button>
+      </div>
+    </div>
+    <div class="cart__sums" data-sums>
+      <div><span>Zboží</span><span data-subtotal>0 Kč</span></div>
+      <div><span>Doprava</span><span data-ship>0 Kč</span></div>
+      <p class="cart__hint" data-hint></p>
+      <div class="is-total"><span>Celkem</span><span data-total>0 Kč</span></div>
+    </div>
+    <div class="cart__foot"><button class="b b--fill" type="button" data-next disabled>Pokračovat k objednávce</button></div>
+  </div>
+</div>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script type="module">
+{
+const g = window.gsap, ST = window.ScrollTrigger;
+if (g && ST) g.registerPlugin(ST);
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const kc = n => n.toLocaleString('cs-CZ') + ' Kč';
+const CFG = {{{config_json}}};
+const FREE_FROM = CFG.free_from;
+const WINES = CFG.wines;
+const byId = Object.fromEntries(WINES.map(w => [w.id, w]));
+
+$('[data-grid]').innerHTML = WINES.map(w => `<article class="wine" id="w-${w.id}" data-wine="${w.id}" data-kind="${w.kind}" style="--acc:${w.acc}">
+  <button class="wine__media" type="button" data-add aria-label="Přidat ${w.name} ${w.year} do košíku"><img src="${w.photo}" alt="Láhev Úhor ${w.name} ${w.year}" width="560" height="1120" loading="lazy"></button>
+  <p class="wine__meta"><span class="wine__dot"></span>${w.year} · 0,75 l</p>
+  <h3>${w.name}</h3><p class="wine__sub">${w.sub}</p>
+  <div class="wine__buy"><span class="wine__price">${kc(w.price)}</span><button class="b b--fill" type="button" data-add>Do košíku</button></div></article>`).join('');
+
+/* hotspots on the line-up photo: each bottle leads to its card */
+const row = $('[data-row]');
+if (CFG.hotspots) WINES.slice(0, 8).forEach((w, i) => { const b = document.createElement('button'); b.className = 'uh-row__hot'; b.type = 'button'; b.dataset.go = w.id;
+  b.style.left = (7 + 10.75 / 2 + i * 10.75) + '%'; b.setAttribute('aria-label', `${w.name} ${w.year} v e-shopu`); b.innerHTML = `<span>${w.name}</span>`; row.append(b); });
+
+/* label viewer */
+$('[data-swatches]').innerHTML = WINES.filter(w => w.label).map(w => `<button type="button" aria-pressed="${w.id === CFG.label_first}" data-label="${w.id}" style="--c:${w.swatch}"><i></i>${w.name}</button>`).join('');
+$$('[data-label]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-label]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const w = byId[b.dataset.label], img = $('[data-card-img]');
+  const swap = () => { img.src = w.label; img.alt = `Etiketa Úhor ${w.name} ${w.year}`; };
+  if (g && !reduce) g.timeline().to('[data-card]', { rotationY: 90, duration: .25, ease: 'power2.in', onComplete: swap }).to('[data-card]', { rotationY: 0, duration: .45, ease: 'power3.out' });
+  else swap();
+}));
+
+/* filter */
+$$('[data-filter]').forEach(b => b.addEventListener('click', () => {
+  $$('[data-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.filter, cards = $$('.wine');
+  cards.forEach(c => c.hidden = !(f === 'all' || c.dataset.kind === f));
+  if (g && !reduce) g.fromTo(cards.filter(c => !c.hidden), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .06, duration: .45, ease: 'power2.out' });
+  ST && ST.refresh();
+}));
+
+/* ---- košík ---- */
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('uhor-cart') || '{}') || {}; } catch { cart = {}; }
+for (const k of Object.keys(cart)) if (!byId[k]) delete cart[k];
+const save = () => { try { localStorage.setItem('uhor-cart', JSON.stringify(cart)); } catch {} };
+let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D = s => reduce ? 0 : s;
+const drawer = $('#kosik'), panel = $('.cart__panel', drawer), scrim = $('.cart__scrim', drawer);
+if (g) g.set(panel, { xPercent: 100 });
+const step = name => $$('[data-step]', drawer).forEach(el => el.hidden = el.dataset.step !== name);
+let lastFocus = null, open = false;
+const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+function shipFee() { if (!count()) return 0; const s = $('input[name="ship"]:checked'); return count() >= FREE_FROM ? 0 : (s ? +s.dataset.fee : CFG.ship_courier); }
+function render() {
+  const n = count();
+  $$('[data-cart-count]').forEach(el => el.textContent = n);
+  let sub = 0;
+  $('[data-lines]').innerHTML = Object.entries(cart).map(([id, q]) => { const w = byId[id]; sub += w.price * q; return `<li class="cart-line">
+    <img src="${w.photo}" alt="">
+    <div><div class="cart-line__name">${w.name} ${w.year}</div><div class="cart-line__meta">${kc(w.price)} za láhev</div>
+    <div class="qty" role="group" aria-label="Počet láhví ${w.name}"><button type="button" data-dec="${id}" aria-label="Ubrat">−</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="Přidat">+</button></div></div>
+    <div class="cart-line__sum">${kc(w.price * q)}<button class="cart-line__remove" type="button" data-rm="${id}">Odebrat</button></div></li>`; }).join('');
+  $('[data-empty-msg]').hidden = n > 0;
+  const ship = shipFee();
+  $('[data-subtotal]').textContent = kc(sub);
+  $('[data-ship]').textContent = n >= FREE_FROM ? 'zdarma' : kc(ship);
+  $('[data-total]').textContent = kc(sub + ship);
+  const left = FREE_FROM - n;
+  $('[data-hint]').textContent = n && left > 0 ? `Ještě ${left} ${left === 1 ? 'láhev' : left < 5 ? 'láhve' : 'láhví'} a doprava je zdarma.` : (n ? 'Doprava je zdarma.' : '');
+  const bar = $('[data-bar]'), pct = Math.min(100, n / FREE_FROM * 100) + '%';
+  g ? g.to(bar, { width: pct, duration: D(.5), ease: 'power2.out' }) : bar.style.width = pct;
+  $('[data-next]').disabled = !n;
+  save();
+}
+function bump() { if (g && !reduce) g.fromTo('[data-cart-count]', { scale: 1.6 }, { scale: 1, duration: .55, ease: 'back.out(3)', overwrite: true }); }
+function fly(from) {
+  const target = $('.uh-nav [data-cart-count]');
+  if (!g || reduce || !from || !target) return bump();
+  const a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+  const ghost = document.createElement('img'); ghost.src = from.currentSrc || from.src; ghost.className = 'fly'; ghost.alt = '';
+  const w = Math.min(a.width, 120), h = w * 2;
+  Object.assign(ghost.style, { width: w + 'px', height: h + 'px', left: (a.left + a.width / 2 - w / 2) + 'px', top: (a.top + a.height / 2 - h / 2) + 'px' });
+  document.body.append(ghost);
+  g.timeline({ onComplete: () => { ghost.remove(); bump(); } })
+    .to(ghost, { x: b.left + b.width / 2 - (a.left + a.width / 2), duration: .8, ease: 'power2.inOut' }, 0)
+    .to(ghost, { y: b.top + b.height / 2 - (a.top + a.height / 2), duration: .8, ease: 'back.in(1.2)' }, 0)
+    .to(ghost, { scale: .1, rotation: 20, duration: .8, ease: 'power1.in' }, 0);
+}
+function add(id, fromImg) { cart[id] = (cart[id] || 0) + 1; render(); fly(fromImg); }
+function openCart() {
+  if (open) return; open = true; lastFocus = document.activeElement;
+  drawer.hidden = false; document.body.classList.add('is-locked');
+  if (!$('[data-step="done"]').hidden) step('list'); syncFoot();
+  if (g) { g.set(drawer, { visibility: 'visible' });
+    g.timeline().to(scrim, { opacity: 1, duration: D(.3) }, 0).to(panel, { xPercent: 0, duration: D(.55), ease: 'power3.out' }, 0)
+      .from('.cart-line', { x: 24, autoAlpha: 0, stagger: .05, duration: D(.35), ease: 'power2.out' }, D(.2)); }
+  else { drawer.style.visibility = 'visible'; scrim.style.opacity = 1; }
+  $('.cart__close', drawer).focus();
+}
+function closeCart() {
+  if (!open) return; open = false;
+  const done = () => { drawer.hidden = true; drawer.style.visibility = ''; document.body.classList.remove('is-locked'); if (!$('[data-step="done"]').hidden) step('list'); syncFoot(); lastFocus && lastFocus.focus(); };
+  g ? g.timeline({ onComplete: done }).to(panel, { xPercent: 100, duration: D(.4), ease: 'power3.in' }, 0).to(scrim, { opacity: 0, duration: D(.3) }, 0) : done();
+}
+function syncFoot() {
+  const s = $$('[data-step]', drawer).find(el => !el.hidden)?.dataset.step;
+  $('.cart__foot').hidden = $('[data-sums]').hidden = s === 'done';
+  $('[data-next]').textContent = s === 'checkout' ? 'Objednat a zaplatit' : 'Pokračovat k objednávce';
+}
+function swap(to) {
+  const from = $$('[data-step]', drawer).find(el => !el.hidden);
+  const go = () => { step(to); syncFoot(); const el = $(`[data-step="${to}"]`, drawer);
+    if (g) g.fromTo(el, { x: 24, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: D(.35), ease: 'power2.out', clearProps: 'transform' });
+    (el.querySelector('input') || el).focus(); };
+  if (g && from) g.to(from, { x: -24, autoAlpha: 0, duration: D(.2), onComplete: () => { g.set(from, { clearProps: 'all' }); go(); } }); else go();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-add-id],[data-cart-open],[data-cart-close],[data-inc],[data-dec],[data-rm],[data-next],[data-back],[data-go]');
+  if (!t) return;
+  if (t.matches('[data-add]')) { e.preventDefault(); const card = t.closest('[data-wine]'); add(card.dataset.wine, $('.wine__media img', card)); }
+  else if (t.matches('[data-add-id]')) { add(t.dataset.addId, $('#rose img')); }
+  else if (t.matches('[data-go]')) { const el = $('#w-' + t.dataset.go); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    if (g && !reduce) g.fromTo(el.querySelector('.wine__media'), { outline: '0px solid rgba(116,26,44,0)' }, { outline: '4px solid rgba(116,26,44,.8)', duration: .4, repeat: 3, yoyo: true, delay: .7 }); }
+  else if (t.matches('[data-cart-open]')) { e.preventDefault(); openCart(); }
+  else if (t.matches('[data-cart-close]')) closeCart();
+  else if (t.dataset.inc) { cart[t.dataset.inc]++; render(); }
+  else if (t.dataset.dec) { if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; render(); }
+  else if (t.dataset.rm) { const line = t.closest('.cart-line'), id = t.dataset.rm, done = () => { delete cart[id]; render(); };
+    g && !reduce ? g.to(line, { x: 40, autoAlpha: 0, duration: .25, onComplete: done }) : done(); }
+  else if (t.matches('[data-back]')) swap('list');
+  else if (t.matches('[data-next]')) { if ($('[data-step="checkout"]').hidden) swap('checkout'); else $('form.checkout').requestSubmit(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) closeCart(); });
+$$('input[name="ship"]').forEach(r => r.addEventListener('change', render));
+$('form.checkout').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (!f.checkValidity()) return;
+  const no = 'UH-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+  const items = Object.entries(cart).map(([id, q]) => `${q}× ${byId[id].name} ${byId[id].year} (${kc(byId[id].price * q)})`);
+  const fd = new FormData(f);
+  const ship = $('input[name="ship"]:checked').closest('label').childNodes[1].textContent.trim();
+  const pay = $('input[name="pay"]:checked').closest('label').textContent.trim();
+  const total = $('[data-total]').textContent;
+  const order = { objednavka: no, jmeno: fd.get('name'), email: fd.get('email'), adresa: fd.get('street') + ', ' + fd.get('city'), doprava: ship, platba: pay, polozky: items.join('; '), celkem: total, _subject: 'Objednávka ' + no, _replyto: fd.get('email') };
+  const status = $('[data-form-status]'), btn = $('[data-next]');
+  if (CFG.formspree) {
+    btn.disabled = true; status.textContent = 'Odesíláme objednávku…';
+    try {
+      const r = await fetch('https://formspree.io/f/' + CFG.formspree, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(order) });
+      if (!r.ok) throw new Error(r.status);
+    } catch (err) { status.textContent = 'Objednávku se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na ' + CFG.email + '.'; btn.disabled = false; return; }
+    btn.disabled = false; status.textContent = '';
+    $('[data-done-text]').textContent = CFG.done_text;
+  } else if (/\.example$/.test(CFG.email)) {
+    $('[data-done-text]').textContent = 'Toto je ukázkový e-shop, objednávka se nikam neodeslala.';
+  } else {
+    const body = Object.entries(order).filter(([k]) => !k.startsWith('_')).map(([k, v]) => k + ': ' + v).join('\n');
+    location.href = 'mailto:' + CFG.email + '?subject=' + encodeURIComponent('Objednávka ' + no) + '&body=' + encodeURIComponent(body);
+    $('[data-done-text]').textContent = 'Otevřeli jsme vám e-mail s objednávkou, odešlete ho prosím. Potvrzení pošleme zpátky.';
+  }
+  $('[data-order-no]').textContent = no;
+  cart = {}; f.reset(); render(); swap('done');
+  if (g && !reduce) g.from($('[data-step="done"]').children, { y: 16, autoAlpha: 0, stagger: .08, duration: .45, ease: 'power2.out', delay: .25 });
+});
+render();
+
+/* ---- pohyb ---- */
+function splitWords(el) {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) { const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else { const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.textContent = p; f.append(s); } });
+      n.replaceWith(f); } else if (n.nodeType === 1) walk(n); });
+  walk(el); return $$('.w', el);
+}
+if (g && ST) {
+  const mm = g.matchMedia();
+  mm.add({ ok: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 861px)' }, ctx => {
+    const { ok, wide } = ctx.conditions;
+    reduce = !ok;
+    if (!ok) return;
+
+    /* úvod */
+    const hw = splitWords($('#hero-h'));
+    g.timeline({ defaults: { ease: 'power3.out' } })
+      .from('[data-hero-img]', { scale: 1.15, duration: 1.8, ease: 'power2.out' }, 0)
+      .from(hw, { yPercent: 100, autoAlpha: 0, stagger: .06, duration: .9 }, .2)
+      .from('[data-hero-in]', { y: 24, autoAlpha: 0, stagger: .12, duration: .8 }, .5);
+    g.to('[data-hero-img]', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.uh-hero', start: 'top top', end: 'bottom top', scrub: true } });
+    g.to('.uh-hero__in', { y: -60, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '.uh-hero', start: 'center center', end: 'bottom top', scrub: true } });
+
+    /* nadpisy a odstavce */
+    $$('[data-split]').forEach(h => { if (h.id === 'hero-h') return;
+      g.from(splitWords(h), { yPercent: 100, autoAlpha: 0, stagger: .05, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 86%' } }); });
+    $$('[data-reveal]').forEach(el => g.from(el, { y: 28, autoAlpha: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
+
+    /* řada láhví: světlo se rozsvítí zleva doprava */
+    g.fromTo('[data-row] img', { clipPath: 'inset(0 100% 0 0)', scale: 1.06 }, { clipPath: 'inset(0 0% 0 0)', scale: 1, ease: 'power2.out',
+      scrollTrigger: { trigger: '[data-row]', start: 'top 85%', end: 'top 25%', scrub: .8 } });
+
+    /* karty vín */
+    g.set('.wine', { y: 50, autoAlpha: 0 });
+    ST.batch('.wine', { start: 'top 92%', onEnter: b => g.to(b, { y: 0, autoAlpha: 1, stagger: .09, duration: .75, ease: 'power3.out', overwrite: true }) });
+
+    /* etiketa se natočí a pak zplošti */
+    g.fromTo('[data-card]', { rotationY: -28, rotationX: 8, y: 40 }, { rotationY: 0, rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.uh-label', start: 'top 85%', end: 'center 55%', scrub: 1 } });
+    g.from('[data-notes] div', { x: 30, autoAlpha: 0, stagger: .12, duration: .7, ease: 'power2.out', scrollTrigger: { trigger: '[data-notes]', start: 'top 85%' } });
+
+    /* výrok: slovo po slovu, znak se otáčí */
+    const sw = splitWords($('[data-words]'));
+    g.fromTo(sw, { opacity: .2 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.uh-state', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    g.fromTo('[data-spin]', { rotation: -90 }, { rotation: 0, ease: 'none', scrollTrigger: { trigger: '.uh-state', start: 'top bottom', end: 'center center', scrub: true } });
+
+    /* stůl: paralaxa */
+    g.fromTo('[data-par]', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '[data-par-box]', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* rok do strany */
+    if (wide) {
+      const track = $('[data-track]'); const dist = () => track.scrollWidth - innerWidth;
+      const tw = g.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.uh-year', pin: '.uh-year__pin', start: 'top 80px', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
+      $$('.uh-panel').forEach(p => {
+        g.fromTo(p.querySelector('img'), { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
+        g.from(p.querySelector('.uh-panel__month'), { y: 60, autoAlpha: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 75%' } });
+      });
+    } else $$('.uh-panel').forEach(p => g.from(p, { y: 60, autoAlpha: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, start: 'top 88%' } }));
+
+    /* sklep: fotka se otevře */
+    g.fromTo('[data-clip]', { clipPath: 'inset(12% 12% 12% 12%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out', scrollTrigger: { trigger: '[data-clip]', start: 'top 88%', end: 'top 30%', scrub: .6 } });
+    g.fromTo('[data-zoom]', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '[data-clip]', start: 'top bottom', end: 'bottom top', scrub: true } });
+    g.from('.uh-visit__rows div', { x: -30, autoAlpha: 0, stagger: .07, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: '.uh-visit__rows', start: 'top 86%' } });
+
+    /* patička: logo vyjede zespodu */
+    g.from('[data-foot-logo] img', { yPercent: 70, ease: 'power3.out', scrollTrigger: { trigger: '[data-foot-logo]', start: 'top 95%', end: 'top 55%', scrub: .8 } });
+
+    return () => { reduce = true; };
+  });
+  document.fonts && document.fonts.ready.then(() => ST.refresh());
+  addEventListener('load', () => ST.refresh());
+}
+if (location.hash === '#kosik') openCart();
+}
+</script>
+</body>
+</html>

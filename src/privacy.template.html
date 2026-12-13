@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zásady ochrany osobních údajů – {{name}}</title>
+<meta name="description" content="Jak {{name}} zpracovává osobní údaje z objednávek v e-shopu.">
+<link rel="canonical" href="{{site_url}}zasady-ochrany-osobnich-udaju.html">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<style>
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Cormorant Garamond"; font-weight: 600; src: url(assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Outfit"; font-weight: 300; src: url(assets/fonts/outfit-latin-ext-300-normal.woff2) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Outfit"; font-weight: 300; src: url(assets/fonts/outfit-latin-300-normal.woff2) format("woff2"); }
+body { margin: 0; background: #F5EEE1; color: #2B1A1D; font: 300 17px/1.7 "Outfit", system-ui, sans-serif; padding: 56px clamp(20px, 5vw, 80px); }
+main { max-width: 760px; }
+img { width: 150px; }
+h1 { font: 600 clamp(36px, 5vw, 56px)/1.05 "Cormorant Garamond", Georgia, serif; color: #741A2C; margin: 40px 0 24px; }
+h2 { font: 600 26px/1.2 "Cormorant Garamond", Georgia, serif; color: #741A2C; margin: 36px 0 6px; }
+a { color: #741A2C; }
+</style>
+{{{analytics}}}
+</head>
+<body>
+<main>
+<p><a href="./"><img src="assets/brand/web-logo-vinova.png" alt="{{name}}"></a></p>
+<h1>Zásady ochrany osobních údajů</h1>
+
+<h2>Kdo údaje zpracovává</h2>
+<p>Správcem je {{operator.name}}{{{operator_id_html}}}, {{operator.address}}. Kontakt: <a href="mailto:{{operator.email}}">{{operator.email}}</a>.</p>
+
+<h2>Jaké údaje a proč</h2>
+<p>Z objednávky v e-shopu zpracováváme jméno, e-mail, doručovací adresu, zvolenou dopravu a platbu a obsah objednávky. Potřebujeme je k vyřízení a doručení objednávky a k vystavení dokladu. Právním základem je plnění smlouvy, čl. 6 odst. 1 písm. b) GDPR, u dokladů zákonná povinnost, čl. 6 odst. 1 písm. c) GDPR.</p>
+
+<h2>Ověření věku</h2>
+<p>Víno prodáváme jen osobám starším 18 let. Při objednávce věk potvrzujete zaškrtnutím, při předání balíku ho dopravce ověří podle dokladu. Údaje z dokladu si neukládáme.</p>
+
+<h2>Jak dlouho</h2>
+<p>Údaje z objednávek uchováváme po dobu nutnou k vyřízení reklamací a po dobu, kterou ukládá zákon pro účetní doklady.</p>
+
+<h2>Kdo k nim má přístup</h2>
+<p>Objednávkový formulář doručuje služba Formspree, Inc. (USA), web běží na GitHub Pages (GitHub, Inc., USA), které při zobrazení stránky technicky zpracovává IP adresu. Adresu předáváme dopravci jen k doručení balíku. Údaje nikomu neprodáváme ani nepoužíváme k reklamě.</p>
+
+<h2>Košík</h2>
+<p>Obsah košíku si web pamatuje jen ve vašem prohlížeči (localStorage), k nám se dostane až s odeslanou objednávkou.</p>
+
+<h2>Statistiky návštěvnosti</h2>
+<p>Pro počítání návštěv používáme službu GoatCounter. Nepoužívá cookies a neukládá údaje, podle kterých by šlo konkrétního návštěvníka poznat.</p>
+
+<h2>Vaše práva</h2>
+<p>Máte právo na přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (uoou.gov.cz).</p>
+</main>
+</body>
+</html>
