@@ -2,7 +2,7 @@
 
 Vinařství Úhor je **fiktivní značka**, ukázkový web studia YAKU design. Vzhled podle brand manuálu Úhor. Fotografie jsou z Unsplash (licence Unsplash), etikety a jejich vložení na láhve jsou vlastní návrh, písma Cormorant Garamond a Outfit (OFL) jsou součástí webu, animace knihovnou GSAP (zdarma i pro komerční použití).
 
-Web: https://yakudesign.github.io/uhor/
+Web: https://yakudesign.github.io/Uhor/
 
 ## Jak web funguje
 
@@ -15,7 +15,7 @@ Web: https://yakudesign.github.io/uhor/
 ## Administrace (pro majitele)
 
 1. Otevřete https://app.pagescms.org a přihlaste se účtem GitHub.
-2. Poprvé povolte aplikaci Pages CMS přístup k repozitáři `uhor`.
+2. Poprvé povolte aplikaci Pages CMS přístup k repozitáři `Uhor`.
 3. V sekci **Obsah webu** upravíte vína (název, ročník, cenu, fotku láhve a etiketu), dopravu, texty, otevírací dobu i fotky. Víno skryjete vypnutím *Zobrazit v e-shopu*.
 4. Klikněte na **Save**. Za 1 až 2 minuty je změna na webu.
 
@@ -35,7 +35,7 @@ Platba kartou online zatím jen zaznamená volbu zákazníka. Pro skutečnou pla
 
 ## Statistiky návštěvnosti (bez cookies)
 
-1. Založte zdarma účet na https://www.goatcounter.com, kód si zvolte např. `uhor`.
+1. Založte zdarma účet na https://www.goatcounter.com, kód si zvolte např. `Uhor`.
 2. Vložte kód do pole *GoatCounter kód* a uložte.
 
 ## Vlastní doména
