@@ -20,6 +20,7 @@
 <link rel="preload" href="assets/fonts/outfit-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/lenis.css">
 <style>
 /* Písmo podle brand manuálu: Cormorant Garamond (nadpisy, názvy vín) a Outfit (text, tlačítka, údaje) */
 @font-face { font-family: "Cormorant Garamond"; font-weight: 600; font-display: swap; src: url(assets/fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -62,9 +63,11 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
 .lnk { color: var(--uhor-vinova); text-decoration: none; font-weight: 500; background: linear-gradient(currentColor, currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .3s; }
 .lnk:hover { background-size: 0 1px; background-position: 100% 100%; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+#prog { position: fixed; z-index: 150; top: 0; left: 0; right: 0; height: 3px; background: var(--uhor-vinova); transform-origin: left; transform: scaleX(0); pointer-events: none; }
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 
 <!-- NAV -->
 <style>
@@ -95,8 +98,9 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
 <!-- HERO: jako úvod brand manuálu -->
 <style>
   .uh-hero { position: relative; min-height: calc(100svh - 80px); display: flex; align-items: flex-end; color: var(--uhor-pergamen); overflow: hidden; background: var(--uhor-sklep); }
-  .uh-hero__bg { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; object-position: 50% 62%; }
-  .uh-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,26,29,.5) 0%, rgba(43,26,29,.12) 40%, rgba(43,26,29,.78) 100%); }
+  .uh-hero__frame { position: absolute; inset: 0; overflow: hidden; }
+  .uh-hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .uh-hero__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(43,26,29,.5) 0%, rgba(43,26,29,.12) 40%, rgba(43,26,29,.78) 100%); }
   .uh-hero__in { position: relative; z-index: 1; padding: 64px 0 72px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: end; }
   .uh-hero__logo { position: absolute; z-index: 1; top: 56px; left: 0; right: 0; }
   .uh-hero__logo img { width: min(380px, 60vw); }
@@ -106,10 +110,18 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
   .uh-hero__facts { display: flex; gap: 28px; border-top: 1px solid rgba(245,238,225,.3); padding-top: 18px; }
   .uh-hero__facts b { display: block; font: 600 34px/1 var(--font-display); }
   .uh-hero__facts span { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .uh-hero__mark, .uh-hero__hint { display: none; }
+  .anim .uh-hero__mark { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+  .uh-hero__mark img { width: min(76vw, 880px); height: auto; filter: drop-shadow(0 10px 40px rgba(43,26,29,.35)); }
+  .anim .uh-hero__hint { position: absolute; z-index: 3; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; font: 500 12px/1 var(--font-text); letter-spacing: .16em; text-transform: uppercase; }
+  .uh-hero__hint i { width: 1.5px; height: 34px; background: currentColor; transform-origin: top; animation: uhDrip 1.8s ease-in-out infinite; }
+  @keyframes uhDrip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
   @media (max-width: 860px) { .uh-hero__in { grid-template-columns: 1fr; gap: 24px; padding-bottom: 40px; } .uh-hero__logo { top: 32px; } }
 </style>
 <section class="uh-hero" aria-labelledby="hero-h">
-  <img class="uh-hero__bg" src="{{hero.image}}" alt="{{hero.image_alt}}" fetchpriority="high" data-hero-img>
+  <div class="uh-hero__frame" data-hero-frame><img class="uh-hero__bg" src="{{hero.image}}" alt="{{hero.image_alt}}" fetchpriority="high" data-hero-img></div>
+  <div class="uh-hero__mark" aria-hidden="true"><div data-mark-in><img src="assets/brand/web-logo-pergamen.png" alt="" width="700" height="196" data-mark></div></div>
+  <div class="uh-hero__hint" aria-hidden="true">Scrollujte<i></i></div>
   <div class="wrap uh-hero__in">
     <h1 id="hero-h" class="h1" data-split>{{hero.title}}</h1>
     <div class="uh-hero__side" data-hero-in>
@@ -220,12 +232,22 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
 
 <!-- VÝROK -->
 <style>
-  .uh-state { background: var(--uhor-vinova); color: var(--uhor-pergamen); padding: 136px 0; }
+  .uh-state { position: relative; background: var(--uhor-vinova); color: var(--uhor-pergamen); padding: 136px 0; overflow: hidden; }
+  .uh-state > .wrap { position: relative; z-index: 1; }
+  .pour { display: none; }
+  .anim .uh-state { background: var(--uhor-pisek); padding: 0; height: calc(100svh - var(--nav-h, 80px)); min-height: 520px; display: flex; align-items: center; }
+  .anim .pour { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .pour__stream { position: absolute; left: 50%; top: 0; width: 8px; height: 100%; margin-left: -4px; background: var(--uhor-vinova); border-radius: 0 0 6px 6px; transform-origin: top; }
+  .pour__wine { position: absolute; inset: 0; background: var(--uhor-vinova); }
+  .pour__wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: 70px; transform-origin: bottom; }
+  .pour__wave svg { display: block; width: 100%; height: 100%; animation: uhWave 7s linear infinite; }
+  @keyframes uhWave { to { transform: translateX(-50%); } }
   .uh-state__mark { width: 64px; margin-bottom: 32px; }
   .uh-state__text { font: 500 clamp(32px, 4vw, 60px)/1.15 var(--font-display); max-width: 23ch; }
   .uh-state__text em { font-style: italic; color: var(--uhor-okr); }
 </style>
 <section class="uh-state" id="klid" aria-label="Proč Úhor">
+  <div class="pour" aria-hidden="true"><div class="pour__stream" data-stream></div><div class="pour__wine" data-wine-fill><div class="pour__wave" data-wave><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path fill="#741A2C" d="M0 35 C150 0 300 0 450 35 S750 70 900 35 S1050 0 1200 35 V70 H0Z M1200 35 C1350 0 1500 0 1650 35 S1950 70 2100 35 S2250 0 2400 35 V70 H1200Z" transform="scale(.5 1)"/></svg></div></div></div>
   <div class="wrap">
     <img class="uh-state__mark" src="assets/brand/znak-pergamen.png" alt="" aria-hidden="true" data-spin>
     <p class="uh-state__text" data-words>{{{statement_html}}}</p>
@@ -385,7 +407,7 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
   .fly { position: fixed; z-index: 300; pointer-events: none; object-fit: cover; }
   body.is-locked { overflow: hidden; }
 </style>
-<div class="cart" id="kosik" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
+<div class="cart" id="kosik" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
   <div class="cart__scrim" data-cart-close></div>
   <div class="cart__panel">
     <div class="cart__top">
@@ -449,10 +471,14 @@ body { background: var(--uhor-pergamen); color: var(--uhor-sklep); font: 300 18p
 <script type="module" src="assets/motion/motion.js"></script>
 <script src="assets/gsap.min.js"></script>
 <script src="assets/ScrollTrigger.min.js"></script>
+<script src="assets/SplitText.min.js"></script>
+<script src="assets/lenis.min.js"></script>
 <script type="module">
 {
 const g = window.gsap, ST = window.ScrollTrigger;
+const SPL = window.SplitText;
 if (g && ST) g.registerPlugin(ST);
+if (g && SPL) g.registerPlugin(SPL);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const kc = n => n.toLocaleString('cs-CZ') + ' Kč';
@@ -542,7 +568,7 @@ function fly(from) {
 function add(id, fromImg) { cart[id] = (cart[id] || 0) + 1; render(); fly(fromImg); }
 function openCart() {
   if (open) return; open = true; lastFocus = document.activeElement;
-  drawer.hidden = false; document.body.classList.add('is-locked');
+  drawer.hidden = false; document.body.classList.add('is-locked'); window.uhLenis?.stop();
   if (!$('[data-step="done"]').hidden) step('list'); syncFoot();
   if (g) { g.set(drawer, { visibility: 'visible' });
     g.timeline().to(scrim, { opacity: 1, duration: D(.3) }, 0).to(panel, { xPercent: 0, duration: D(.55), ease: 'power3.out' }, 0)
@@ -552,7 +578,7 @@ function openCart() {
 }
 function closeCart() {
   if (!open) return; open = false;
-  const done = () => { drawer.hidden = true; drawer.style.visibility = ''; document.body.classList.remove('is-locked'); if (!$('[data-step="done"]').hidden) step('list'); syncFoot(); lastFocus && lastFocus.focus(); };
+  const done = () => { drawer.hidden = true; drawer.style.visibility = ''; document.body.classList.remove('is-locked'); window.uhLenis?.start(); if (!$('[data-step="done"]').hidden) step('list'); syncFoot(); lastFocus && lastFocus.focus(); };
   g ? g.timeline({ onComplete: done }).to(panel, { xPercent: 100, duration: D(.4), ease: 'power3.in' }, 0).to(scrim, { opacity: 0, duration: D(.3) }, 0) : done();
 }
 function syncFoot() {
@@ -572,7 +598,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   if (t.matches('[data-add]')) { e.preventDefault(); const card = t.closest('[data-wine]'); add(card.dataset.wine, $('.wine__media img', card)); }
   else if (t.matches('[data-add-id]')) { add(t.dataset.addId, $('#rose img')); }
-  else if (t.matches('[data-go]')) { const el = $('#w-' + t.dataset.go); el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  else if (t.matches('[data-go]')) { const el = $('#w-' + t.dataset.go); window.uhLenis ? window.uhLenis.scrollTo(el, { offset: -Math.max(90, (innerHeight - el.offsetHeight) / 2) }) : el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     if (g && !reduce) g.fromTo(el.querySelector('.wine__media'), { outline: '0px solid rgba(116,26,44,0)' }, { outline: '4px solid rgba(116,26,44,.8)', duration: .4, repeat: 3, yoyo: true, delay: .7 }); }
   else if (t.matches('[data-cart-open]')) { e.preventDefault(); openCart(); }
   else if (t.matches('[data-cart-close]')) closeCart();
@@ -619,32 +645,55 @@ $('form.checkout').addEventListener('submit', async e => {
 render();
 
 /* ---- pohyb ---- */
-function splitWords(el) {
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) { const f = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(p => { if (!p) return; if (/^\s+$/.test(p)) f.append(p); else { const s = document.createElement('span'); s.className = 'w'; s.style.display = 'inline-block'; s.textContent = p; f.append(s); } });
-      n.replaceWith(f); } else if (n.nodeType === 1) walk(n); });
-  walk(el); return $$('.w', el);
-}
 if (g && ST) {
   const mm = g.matchMedia();
+  const navH = () => $('.uh-nav').offsetHeight;
   mm.add({ ok: '(prefers-reduced-motion: no-preference)', wide: '(min-width: 861px)' }, ctx => {
     const { ok, wide } = ctx.conditions;
     reduce = !ok;
     if (!ok) return;
+    const root = document.documentElement;
+    root.classList.add('anim');
+    root.style.setProperty('--nav-h', navH() + 'px');
 
-    /* úvod */
-    const hw = splitWords($('#hero-h'));
-    g.timeline({ defaults: { ease: 'power3.out' } })
-      .from('[data-hero-img]', { scale: 1.15, duration: 1.8, ease: 'power2.out' }, 0)
-      .from(hw, { yPercent: 100, autoAlpha: 0, stagger: .06, duration: .9 }, .2)
-      .from('[data-hero-in]', { y: 24, autoAlpha: 0, stagger: .12, duration: .8 }, .5);
-    g.to('[data-hero-img]', { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.uh-hero', start: 'top top', end: 'bottom top', scrub: true } });
-    g.to('.uh-hero__in', { y: -60, autoAlpha: .2, ease: 'none', scrollTrigger: { trigger: '.uh-hero', start: 'center center', end: 'bottom top', scrub: true } });
+    /* plynulý scroll (Lenis) napojený na ScrollTrigger */
+    let lenis = null, raf = null;
+    if (window.Lenis) {
+      lenis = new Lenis({ lerp: .1, smoothWheel: true, anchors: { offset: -navH() } });
+      window.uhLenis = lenis;
+      lenis.on('scroll', ST.update);
+      raf = t => lenis.raf(t * 1000);
+      g.ticker.add(raf); g.ticker.lagSmoothing(0);
+    }
+    g.to('#prog', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
 
-    /* nadpisy a odstavce */
+    /* 1 ÚVOD: vinice v okně za logem -> fotka zaplní obrazovku, logo se rozplyne, nadpis vyjede */
+    const splits = [];
+    const h1 = $('#hero-h'); h1.setAttribute('aria-label', h1.textContent);
+    const hs = SPL ? SPL.create(h1, { type: 'words', mask: 'words' }) : null; hs && splits.push(hs);
+    const win = wide ? 'inset(22% 30% round 2px)' : 'inset(24% 10% round 2px)';
+    g.set('[data-hero-frame]', { clipPath: win });
+    g.set('[data-hero-img]', { scale: 1.35 });
+    if (hs) g.set(hs.words, { yPercent: 115 });
+    g.set('[data-hero-in] > *', { autoAlpha: 0, y: 24 });
+    // vstup po načtení: okno se otevře, logo vyjede
+    g.from('[data-hero-frame]', { clipPath: 'inset(50% 50% round 2px)', duration: 1.4, ease: 'power3.out' });
+    g.from('[data-mark-in]', { autoAlpha: 0, y: 40, duration: 1.2, ease: 'power3.out', delay: .25 });
+    g.timeline({ scrollTrigger: { trigger: '.uh-hero', start: () => 'top ' + navH(), end: wide ? '+=160%' : '+=110%', scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to('.uh-hero__hint', { autoAlpha: 0, duration: .1 }, 0)
+      .to('[data-hero-frame]', { clipPath: 'inset(0% 0% round 0px)', ease: 'power2.inOut', duration: 1 }, 0)
+      .to('[data-hero-img]', { scale: 1, ease: 'power2.inOut', duration: 1 }, 0)
+      .to('[data-mark]', { scale: 1.5, autoAlpha: 0, ease: 'power2.in', duration: .7 }, .1)
+      .to(hs ? hs.words : h1, { yPercent: 0, stagger: .05, ease: 'power3.out', duration: .4 }, .75)
+      .to('[data-hero-in] > *', { autoAlpha: 1, y: 0, stagger: .08, duration: .3 }, .95)
+      .to({}, { duration: .25 });
+
+    /* 2 nadpisy: slova vyjíždějí z masky po řádcích */
     $$('[data-split]').forEach(h => { if (h.id === 'hero-h') return;
-      g.from(splitWords(h), { yPercent: 100, autoAlpha: 0, stagger: .05, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 86%' } }); });
+      h.setAttribute('aria-label', h.textContent);
+      if (!SPL) return;
+      splits.push(SPL.create(h, { type: 'lines,words', mask: 'lines', autoSplit: true,
+        onSplit: s => g.from(s.words, { yPercent: 110, stagger: .04, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 86%' } }) })); });
     $$('[data-reveal]').forEach(el => g.from(el, { y: 28, autoAlpha: 0, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 86%' } }));
 
     /* řada láhví: světlo se rozsvítí zleva doprava */
@@ -659,10 +708,21 @@ if (g && ST) {
     g.fromTo('[data-card]', { rotationY: -28, rotationX: 8, y: 40 }, { rotationY: 0, rotationX: 0, y: 0, ease: 'none', scrollTrigger: { trigger: '.uh-label', start: 'top 85%', end: 'center 55%', scrub: 1 } });
     g.from('[data-notes] div', { x: 30, autoAlpha: 0, stagger: .12, duration: .7, ease: 'power2.out', scrollTrigger: { trigger: '[data-notes]', start: 'top 85%' } });
 
-    /* výrok: slovo po slovu, znak se otáčí */
-    const sw = splitWords($('[data-words]'));
-    g.fromTo(sw, { opacity: .2 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: '.uh-state', start: 'top 70%', end: 'bottom 60%', scrub: true } });
-    g.fromTo('[data-spin]', { rotation: -90 }, { rotation: 0, ease: 'none', scrollTrigger: { trigger: '.uh-state', start: 'top bottom', end: 'center center', scrub: true } });
+    /* 3 SIGNATURE: víno zalije stránku. Pramínek, hladina stoupá, vlna se uklidní, pak se čte výrok */
+    const words = $('[data-words]'); words.setAttribute('aria-label', words.textContent);
+    const ws = SPL ? SPL.create(words, { type: 'words' }) : null; ws && splits.push(ws);
+    g.set('[data-stream]', { scaleY: 0 });
+    g.set('[data-wine-fill]', { yPercent: 102 });
+    g.set('[data-spin]', { rotation: -120, autoAlpha: 0, scale: .6 });
+    g.set(ws ? ws.words : words, { autoAlpha: 0, y: 18 });
+    g.timeline({ scrollTrigger: { trigger: '.uh-state', start: () => 'top ' + navH(), end: wide ? '+=260%' : '+=200%', scrub: 1, pin: true, anticipatePin: 1, invalidateOnRefresh: true } })
+      .to('[data-stream]', { scaleY: 1, ease: 'power1.in', duration: .35 }, 0)
+      .to('[data-wine-fill]', { yPercent: 0, ease: 'power1.inOut', duration: 1.2 }, .25)
+      .to('[data-stream]', { autoAlpha: 0, duration: .2 }, 1.2)
+      .to('[data-wave]', { scaleY: .15, ease: 'power2.out', duration: .4 }, 1.1)
+      .to('[data-spin]', { rotation: 0, autoAlpha: 1, scale: 1, ease: 'power3.out', duration: .6 }, 1.25)
+      .to(ws ? ws.words : words, { autoAlpha: 1, y: 0, stagger: .035, ease: 'power2.out', duration: .3 }, 1.4)
+      .to({}, { duration: .6 });
 
     /* stůl: paralaxa */
     g.fromTo('[data-par]', { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: '[data-par-box]', start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -670,7 +730,7 @@ if (g && ST) {
     /* rok do strany */
     if (wide) {
       const track = $('[data-track]'); const dist = () => track.scrollWidth - innerWidth;
-      const tw = g.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.uh-year', pin: '.uh-year__pin', start: 'top 80px', end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
+      const tw = g.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.uh-year', pin: '.uh-year__pin', start: () => 'top ' + navH(), end: () => '+=' + dist(), scrub: 1, invalidateOnRefresh: true } });
       $$('.uh-panel').forEach(p => {
         g.fromTo(p.querySelector('img'), { xPercent: -8 }, { xPercent: 8, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } });
         g.from(p.querySelector('.uh-panel__month'), { y: 60, autoAlpha: 0, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: p, containerAnimation: tw, start: 'left 75%' } });
@@ -685,7 +745,12 @@ if (g && ST) {
     /* patička: logo vyjede zespodu */
     g.from('[data-foot-logo] img', { yPercent: 70, ease: 'power3.out', scrollTrigger: { trigger: '[data-foot-logo]', start: 'top 95%', end: 'top 55%', scrub: .8 } });
 
-    return () => { reduce = true; };
+    return () => {
+      reduce = true;
+      if (lenis) { g.ticker.remove(raf); lenis.destroy(); window.uhLenis = null; }
+      splits.forEach(s => s.revert());
+      root.classList.remove('anim');
+    };
   });
   document.fonts && document.fonts.ready.then(() => ST.refresh());
   addEventListener('load', () => ST.refresh());
